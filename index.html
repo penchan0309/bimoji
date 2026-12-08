@@ -4,13 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美文字練習帳</title>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<title>美文字練習帳 Ver.4.0</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Klee+One:wght@400;600&family=Yomogi&family=Yuji+Boku&family=Yuji+Mai&family=Yuji+Syuku&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 
 <style>
 * {
   box-sizing: border-box;
 }
+
 body {
   background: #f5f3ee;
   color: #333;
@@ -18,61 +22,87 @@ body {
   margin: 0;
   font-family: sans-serif;
 }
+
+main {
+  max-width: 700px;
+  margin: auto;
+}
+
 h1 {
   text-align: center;
-  font-size: 26px;
+  font-size: 27px;
   letter-spacing: 4px;
 }
+
 .subtitle {
   text-align: center;
-  color: #777;
-  font-size: 13px;
+  color: #888;
+  font-size: 12px;
 }
-#entry {
+
+#entry, select {
   width: 100%;
-  font-size: 22px;
-  padding: 15px;
+  font-size: 18px;
+  padding: 14px;
   border: 1px solid #ccc;
   border-radius: 10px;
   background: white;
+  color: #333;
 }
+
 #count {
   text-align: right;
   font-size: 13px;
   color: #777;
 }
+
 .switch {
   display: flex;
   gap: 8px;
-  margin: 20px 0;
+  margin: 18px 0;
 }
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
 .switch button {
   flex: 1;
   background: white;
   color: #333;
-  border: 1px solid #aaa;
+  border: 1px solid #bbb;
 }
+
 .switch button.active {
   background: #333;
   color: white;
 }
+
 #sample {
   display: flex;
-  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
   gap: 3px;
   margin: 25px auto;
   width: 100%;
+  font-family: 'Klee One', serif;
+  font-weight: 400;
 }
+
 #sample.vertical {
   flex-direction: column;
 }
+
 .letter {
-  font-family: 'Klee One', serif;
-  font-weight: 400;
   font-size: var(--letter-size, 60px);
-  width: var(--cell-size, 60px);
+  width: var(--cell-size, 80px);
   aspect-ratio: 1;
   flex-shrink: 0;
   display: grid;
@@ -81,53 +111,62 @@ h1 {
   border: 1px solid #bbb;
   background-color: white;
   background-image:
-    linear-gradient(transparent 49.5%, #ddd 50%, transparent 50.5%),
-    linear-gradient(90deg, transparent 49.5%, #ddd 50%, transparent 50.5%);
+    linear-gradient(
+      transparent 49.5%,
+      #ddd 50%,
+      transparent 50.5%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 49.5%,
+      #ddd 50%,
+      transparent 50.5%
+    );
 }
+
 #sample.no-guide .letter {
   background-image: none;
   border-color: transparent;
 }
+
 #sample.trace .letter {
   color: #ccc;
 }
+
 .controls {
   background: white;
   padding: 18px;
-  margin-top: 25px;
+  margin-top: 20px;
   border-radius: 12px;
 }
+
 input[type=range] {
   width: 100%;
+  accent-color: #333;
 }
+
 label {
   display: block;
   margin: 15px 0;
 }
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  background: #333;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
+
 #status {
   text-align: center;
   font-size: 12px;
   color: #777;
 }
+
 @media print {
   .controls, #entry, #count,
   #status, .subtitle, .instruction,
-  .switch {
+  .switch, .font-select {
     display: none;
   }
+
   body {
     background: white;
   }
+
   .letter {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
@@ -137,28 +176,72 @@ button {
 </head>
 
 <body>
+<main>
 
 <h1>美文字練習帳</h1>
+
 <p class="subtitle">
-Ver.3.0 — 美しい文字を、毎日の習慣に。
+Ver.4.0 — 美しい文字を、毎日の習慣に。
 </p>
 
 <p class="instruction">
-練習したい文字を入力（最大5文字）
+練習したい文字（最大5文字）
 </p>
 
 <input id="entry"
 type="text"
 maxlength="5"
-value="ごもじまで"
+value="群馬県"
 placeholder="漢字を入力">
 
 <p id="count">3 / 5文字</p>
+
+<div class="font-select">
+
+<label for="font">書体を選択</label>
+
+<select id="font">
+
+<option value="Klee One|400">
+硬筆風・細字（Klee One）
+</option>
+
+<option value="Klee One|600">
+硬筆風・太字（Klee One）
+</option>
+
+<option value="Yuji Syuku|400">
+筆文字・上品（Yuji Syuku）
+</option>
+
+<option value="Yuji Boku|400">
+筆文字・力強い（Yuji Boku）
+</option>
+
+<option value="Yuji Mai|400">
+筆文字・流麗（Yuji Mai）
+</option>
+
+<option value="Yomogi|400">
+柔らかな手書き（Yomogi）
+</option>
+
+<option value="Zen Kurenaido|400">
+自然な手書き（Zen Kurenaido）
+</option>
+
+<option value="Hina Mincho|400">
+上品な明朝体（Hina Mincho）
+</option>
+
+</select>
+</div>
 
 <div class="switch">
   <button id="horizontal" class="active">
     横書き
   </button>
+
   <button id="vertical">
     縦書き
   </button>
@@ -170,9 +253,13 @@ placeholder="漢字を入力">
   <span class="letter">県</span>
 </div>
 
+<p id="status">
+フォント読み込み中...
+</p>
+
 <div class="controls">
 
-<label>文字の大きさ</label>
+<label for="size">文字の大きさ</label>
 
 <input id="size"
 type="range"
@@ -190,36 +277,43 @@ value="85">
 なぞり書きモード
 </label>
 
-<button id="clear">文字をリセット</button>
+<button id="clear">
+文字をリセット
+</button>
 
 <button onclick="window.print()">
 練習用紙を印刷
 </button>
 
 </div>
-
-<p id="status">
-硬筆フォント読み込み中...
-</p>
+</main>
 
 <script>
 const entry = document.getElementById('entry');
 const sample = document.getElementById('sample');
 const count = document.getElementById('count');
 const size = document.getElementById('size');
+const font = document.getElementById('font');
+const status = document.getElementById('status');
 const horizontal = document.getElementById('horizontal');
 const vertical = document.getElementById('vertical');
 
 let direction = 'horizontal';
+let loadId = 0;
 
 function resize() {
   const n = Math.max(1, sample.children.length);
+
   const cellWidth = direction === 'vertical'
     ? Math.min(140, sample.clientWidth)
-    : Math.min(140, (sample.clientWidth - (n - 1) * 3) / n);
+    : Math.min(
+        140,
+        (sample.clientWidth - (n - 1) * 3) / n
+      );
 
   sample.style.setProperty(
-    '--cell-size', cellWidth + 'px'
+    '--cell-size',
+    cellWidth + 'px'
   );
 
   sample.style.setProperty(
@@ -228,34 +322,71 @@ function resize() {
   );
 }
 
+async function changeFont() {
+  const id = ++loadId;
+  const [family, weight] = font.value.split('|');
+
+  sample.style.fontFamily = '"' + family + '", serif';
+  sample.style.fontWeight = weight;
+
+  status.textContent = 'フォント読み込み中...';
+
+  try {
+    const loaded = await document.fonts.load(
+      weight + ' 60px "' + family + '"',
+      entry.value || '群馬県'
+    );
+
+    if (id !== loadId) return;
+
+    status.textContent = loaded.length
+      ? family + '：読み込み完了'
+      : '専用フォントを読み込めませんでした';
+
+  } catch (error) {
+    if (id !== loadId) return;
+
+    status.textContent =
+      '読み込みエラー。通信環境を確認してください。';
+  }
+}
+
 function update() {
   const chars = Array.from(entry.value).slice(0, 5);
+
   sample.replaceChildren();
 
   for (const c of chars) {
     const span = document.createElement('span');
+
     span.className = 'letter';
     span.textContent = c;
+
     sample.appendChild(span);
   }
 
   count.textContent = chars.length + ' / 5文字';
+
   resize();
+  changeFont();
 }
 
 function setDirection(value) {
   direction = value;
 
   sample.classList.toggle(
-    'vertical', value === 'vertical'
+    'vertical',
+    value === 'vertical'
   );
 
   horizontal.classList.toggle(
-    'active', value === 'horizontal'
+    'active',
+    value === 'horizontal'
   );
 
   vertical.classList.toggle(
-    'active', value === 'vertical'
+    'active',
+    value === 'vertical'
   );
 
   resize();
@@ -269,18 +400,32 @@ vertical.addEventListener('click', () => {
   setDirection('vertical');
 });
 
-entry.addEventListener('input', update);
+entry.addEventListener('input', event => {
+  if (!event.isComposing) update();
+});
+
+entry.addEventListener('compositionend', update);
+
+font.addEventListener('change', changeFont);
+
 size.addEventListener('input', resize);
+
 window.addEventListener('resize', resize);
 
 document.getElementById('guide')
 .addEventListener('change', function() {
-  sample.classList.toggle('no-guide', !this.checked);
+  sample.classList.toggle(
+    'no-guide',
+    !this.checked
+  );
 });
 
 document.getElementById('trace')
 .addEventListener('change', function() {
-  sample.classList.toggle('trace', this.checked);
+  sample.classList.toggle(
+    'trace',
+    this.checked
+  );
 });
 
 document.getElementById('clear')
@@ -288,18 +433,6 @@ document.getElementById('clear')
   entry.value = '';
   update();
   entry.focus();
-});
-
-document.fonts.load('60px "Klee One"', '群馬県')
-.then(fonts => {
-  document.getElementById('status').textContent =
-    fonts.length
-    ? '硬筆フォント読み込み完了'
-    : '硬筆フォント読み込み失敗';
-})
-.catch(() => {
-  document.getElementById('status').textContent =
-    'フォント読み込みエラー';
 });
 
 update();
