@@ -1,0 +1,90 @@
+ 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美文字練習帳</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  background: #f5f3ee;
+  color: #333;
+  padding: 20px;
+  font-family: sans-serif;
+}
+h1 {
+  text-align: center;
+  font-size: 24px;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+#sample {
+  font-family: 'Klee One', serif;
+  font-size: 80px;
+  font-weight: 400;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.letter {
+  width: 1.2em;
+  height: 1.2em;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ccc;
+  background-color: white;
+  background-image:
+    linear-gradient(transparent 49.5%, #ddd 50%, transparent 50.5%),
+    linear-gradient(90deg, transparent 49.5%, #ddd 50%, transparent 50.5%);
+}
+input[type=range] {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+<h1>美文字練習帳</h1>
+<p>練習したい文字を入力してください。</p>
+<textarea id="entry" rows="2">群馬県</textarea>
+<p>文字の大きさ</p>
+<input type="range" min="30" max="180" value="80"
+oninput="document.getElementById('sample').style.fontSize=this.value+'px'">
+<div id="sample">
+<span class="letter">群</span>
+<span class="letter">馬</span>
+<span class="letter">県</span>
+</div>
+<p id="status">硬筆フォント読み込み中...</p>
+<script>
+const entry = document.getElementById('entry');
+const sample = document.getElementById('sample');
+function update() {
+  sample.replaceChildren();
+  for (const c of entry.value) {
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.textContent = c;
+    sample.appendChild(span);
+  }
+}
+entry.addEventListener('input', update);
+document.fonts.load('80px "Klee One"', '群馬県')
+.then(fonts => {
+  document.getElementById('status').textContent =
+    fonts.length ? '硬筆フォント読み込み完了' :
+    '硬筆フォントを読み込めませんでした';
+}).catch(() => {
+  document.getElementById('status').textContent =
+    'フォント読み込みエラー';
+});
+update();
+</script>
+</body>
+</html>
